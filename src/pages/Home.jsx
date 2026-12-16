@@ -25,10 +25,10 @@ const SERVICES = [
 
 // Audio platforms for the featured podcast episode (ASAP Pathway, Ep. 91).
 const PODCAST_LINKS = [
-  { label: "Spotify", href: "https://open.spotify.com/episode/2Y2eqo0pWH8dlmpcnoTAz6" },
-  { label: "Apple Podcasts", href: "https://podcasts.apple.com/us/podcast/ep-91-two-problems-two-solutions-one-team-drs-david/id1707366614?i=1000800869413" },
-  { label: "iHeart", href: "https://www.iheart.com/podcast/53-asap-pathway-the-podcast-123175476/episode/ep91-two-problems-two-solutions-one-team-drs-david-mcintosh-md-and-bill-harrell-dmd-349648071/" },
-  { label: "Amazon Music", href: "https://music.amazon.com/podcasts/4c5793b2-2074-4169-aea5-8893f36a0615/episodes/5be75fa1-d679-4cee-8837-99191a012d3e/asap-pathway-the-podcast-ep-91-two-problems-two-solutions-one-team-drs-david-mcintosh-md-and-bill-harrell-dmd" },
+  { label: "Spotify", logo: "/images/podcast/spotify.svg", href: "https://open.spotify.com/episode/2Y2eqo0pWH8dlmpcnoTAz6" },
+  { label: "Apple Podcasts", logo: "/images/podcast/applepodcasts.svg", href: "https://podcasts.apple.com/us/podcast/ep-91-two-problems-two-solutions-one-team-drs-david/id1707366614?i=1000800869413" },
+  { label: "iHeart", logo: "/images/podcast/iheartradio.svg", href: "https://www.iheart.com/podcast/53-asap-pathway-the-podcast-123175476/episode/ep91-two-problems-two-solutions-one-team-drs-david-mcintosh-md-and-bill-harrell-dmd-349648071/" },
+  { label: "Amazon Music", logo: "/images/podcast/amazonmusic.svg", href: "https://music.amazon.com/podcasts/4c5793b2-2074-4169-aea5-8893f36a0615/episodes/5be75fa1-d679-4cee-8837-99191a012d3e/asap-pathway-the-podcast-ep-91-two-problems-two-solutions-one-team-drs-david-mcintosh-md-and-bill-harrell-dmd" },
 ];
 
 export default function Home() {
@@ -186,7 +186,7 @@ export default function Home() {
             <p className="text-xs uppercase tracking-wide text-ink/50 font-semibold mt-4">
               Ep. 91 &middot; Two Problems. Two Solutions. One Team.
             </p>
-            <p className="text-sm text-ink/60 mt-6 mb-2">Prefer audio? Listen on:</p>
+            <p className="text-sm font-bold text-ink mt-6 mb-3">Prefer audio? Listen on:</p>
             <div className="flex flex-wrap gap-2">
               {PODCAST_LINKS.map((l) => (
                 <a
@@ -194,9 +194,10 @@ export default function Home() {
                   href={l.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 border border-ink/15 text-ink text-sm font-medium px-3.5 py-1.5 rounded-full hover:border-breath hover:text-breath transition-colors"
+                  className="inline-flex items-center gap-2 bg-white border border-ink/15 text-ink text-sm font-medium pl-2.5 pr-4 py-2 rounded-full shadow-sm hover:border-ink/40 hover:shadow transition-all"
                 >
-                  {l.label} &rarr;
+                  <img src={l.logo} alt="" className="w-5 h-5" />
+                  {l.label}
                 </a>
               ))}
             </div>
