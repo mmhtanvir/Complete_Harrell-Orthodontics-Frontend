@@ -179,14 +179,20 @@ export default function Home() {
               Ep. 91 &middot; Two Problems. Two Solutions. One Team.
             </p>
           </div>
-          <VideoCard
-            video={{
-              id: "podcast-ep91",
-              title: "Ep. 91 -- Two Problems. Two Solutions. One Team. (Drs. David McIntosh, MD & Bill Harrell, DMD)",
-              category: "educational",
-              video_url: "https://youtu.be/w9dw-sJNZfk",
-            }}
-          />
+          {/* Direct YouTube embed (client-supplied) instead of VideoCard --
+              YouTube's own player shows a sharp full-res poster, whereas
+              VideoCard's hqdefault.jpg thumbnail looked blurry here. */}
+          <div className="aspect-video w-full overflow-hidden rounded-card shadow-soft border border-ink/10 bg-ink/5">
+            <iframe
+              className="w-full h-full"
+              src="https://www.youtube.com/embed/w9dw-sJNZfk?si=0r1PvkAtgbc4OszY"
+              title="Ep. 91 -- Two Problems. Two Solutions. One Team. (Drs. David McIntosh, MD & Bill Harrell, DMD)"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
         </div>
       </Section>
 
