@@ -23,6 +23,14 @@ const SERVICES = [
   { slug: "airway-diagnostics", title: "Airway Diagnostics", blurb: "CBCT, 3D facial imaging, 3D intraoral scanning, and nasal airflow testing -- \"The Anatomic Truth.\"" },
 ];
 
+// Audio platforms for the featured podcast episode (ASAP Pathway, Ep. 91).
+const PODCAST_LINKS = [
+  { label: "Spotify", href: "https://open.spotify.com/episode/2Y2eqo0pWH8dlmpcnoTAz6" },
+  { label: "Apple Podcasts", href: "https://podcasts.apple.com/us/podcast/ep-91-two-problems-two-solutions-one-team-drs-david/id1707366614?i=1000800869413" },
+  { label: "iHeart", href: "https://www.iheart.com/podcast/53-asap-pathway-the-podcast-123175476/episode/ep91-two-problems-two-solutions-one-team-drs-david-mcintosh-md-and-bill-harrell-dmd-349648071/" },
+  { label: "Amazon Music", href: "https://music.amazon.com/podcasts/4c5793b2-2074-4169-aea5-8893f36a0615/episodes/5be75fa1-d679-4cee-8837-99191a012d3e/asap-pathway-the-podcast-ep-91-two-problems-two-solutions-one-team-drs-david-mcintosh-md-and-bill-harrell-dmd" },
+];
+
 export default function Home() {
   const [financing, setFinancing] = useState([]);
   const [videos, setVideos] = useState([]);
@@ -178,6 +186,20 @@ export default function Home() {
             <p className="text-xs uppercase tracking-wide text-ink/50 font-semibold mt-4">
               Ep. 91 &middot; Two Problems. Two Solutions. One Team.
             </p>
+            <p className="text-sm text-ink/60 mt-6 mb-2">Prefer audio? Listen on:</p>
+            <div className="flex flex-wrap gap-2">
+              {PODCAST_LINKS.map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-1 border border-ink/15 text-ink text-sm font-medium px-3.5 py-1.5 rounded-full hover:border-breath hover:text-breath transition-colors"
+                >
+                  {l.label} &rarr;
+                </a>
+              ))}
+            </div>
           </div>
           {/* Direct YouTube embed (client-supplied) instead of VideoCard --
               YouTube's own player shows a sharp full-res poster, whereas
