@@ -164,6 +164,32 @@ export default function Home() {
         </Section>
       )}
 
+      {/* Featured podcast: Dr. Harrell and pediatric ENT Dr. McIntosh on the
+          ASAP Pathway podcast (Ep. 91). Kept out of mockVideos on purpose --
+          it's an educational interview, not a patient testimonial. */}
+      <Section tone="white">
+        <div className="grid lg:grid-cols-2 gap-10 items-center">
+          <div>
+            <SectionHeader
+              eyebrow="Podcast"
+              title="An Orthodontist and an ENT on Treating Airway & Sleep Problems as One Team"
+              subtitle="Dr. Bill Harrell, DMD, joins pediatric ENT Dr. David McIntosh, MD, on the ASAP Pathway podcast to talk about how dentistry and ENT medicine work together, rather than separately, to treat breathing, airway, and sleep problems."
+            />
+            <p className="text-xs uppercase tracking-wide text-ink/50 font-semibold mt-4">
+              Ep. 91 &middot; Two Problems. Two Solutions. One Team.
+            </p>
+          </div>
+          <VideoCard
+            video={{
+              id: "podcast-ep91",
+              title: "Ep. 91 -- Two Problems. Two Solutions. One Team. (Drs. David McIntosh, MD & Bill Harrell, DMD)",
+              category: "educational",
+              video_url: "https://youtu.be/w9dw-sJNZfk",
+            }}
+          />
+        </div>
+      </Section>
+
       {homeVideos.length > 0 && (
         <Section>
           <div className="flex items-center justify-between mb-10">
